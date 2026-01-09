@@ -1,0 +1,73 @@
+name = "mvp-course-platform"
+type = "javascript"
+main = "dist/index.js"
+compatibility_date = "2024-01-01"
+
+# Account configuration
+account_id = "YOUR_ACCOUNT_ID"
+workers_dev = true
+
+# Build configuration
+[build]
+command = "pnpm build"
+cwd = "."
+
+# Environment variables
+[env.production]
+name = "mvp-course-platform-prod"
+routes = [
+  { pattern = "api.yourdomain.com/api/*", zone_name = "yourdomain.com" }
+]
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "mvp-course-platform"
+database_id = "YOUR_DATABASE_ID"
+
+# Vectorize binding for semantic search
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "mvp-course-embeddings"
+
+# KV namespace for caching (optional)
+[[kv_namespaces]]
+binding = "CACHE"
+id = "YOUR_KV_NAMESPACE_ID"
+preview_id = "YOUR_KV_PREVIEW_ID"
+
+# R2 bucket for file storage (optional)
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "mvp-course-platform-files"
+preview_bucket_name = "mvp-course-platform-files-preview"
+
+# Triggers for scheduled jobs (optional)
+[triggers]
+crons = ["0 0 * * *"]
+
+# Observability
+[observability]
+enabled = true
+
+# Limits
+[limits]
+cpu_ms = 50000
+
+# Tail consumers (for real-time logs)
+[[tail_consumers]]
+service = "mvp-course-platform"
+
+# Environment-specific settings
+[env.staging]
+name = "mvp-course-platform-staging"
+workers_dev = true
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "mvp-course-platform-staging"
+database_id = "YOUR_STAGING_DATABASE_ID"
+
+[[env.staging.vectorize]]
+binding = "VECTORIZE"
+index_name = "mvp-course-embeddings-staging"
